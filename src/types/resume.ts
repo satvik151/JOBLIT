@@ -59,6 +59,11 @@ export interface ResumeData {
   certifications: CertificationItem[];
 }
 
+export type InterviewPrepItem = {
+  question: string;
+  answer: string;
+};
+
 /** Values stored in `resumes.template` */
 export type ResumeTemplateId = "classic" | "modern";
 

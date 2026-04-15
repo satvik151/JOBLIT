@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { ResumeData, ResumeTemplateId } from "@/types/resume";
+import type { ResumeData, Template, InterviewPrepItem } from "@/types/resume";
 import { emptyResumeData } from "@/types/resume";
 import { demoResumeData as sampleData } from "@/lib/resume-utils";
 
@@ -15,6 +15,13 @@ export type BuilderStep =
   | "finish";
 
 export interface ATSResult {
+  score: number;
+  matched: string[];
+  missing: string[];
+  suggestions: string[];
+}
+
+interface ATSAnalysis {
   score: number;
   matched: string[];
   missing: string[];
@@ -40,10 +47,15 @@ interface ResumeStoreState {
   patchResumeData: (patch: Partial<ResumeData>) => void;
   setActiveStep: (s: BuilderStep) => void;
   touchSaved: () => void;
-  setAtsResult: (r: ATSResult | null) => void;
-  loadDemo: () => void;
-  resetEmpty: () => void;
-}
+  setAtsResult: (atsResult: ATSResult | null) => void;
+
+  interviewPrep: {
+    loading: boolean;
+    items: InterviewPrepItem[];
+  };
+  setInterviewPrepItems: (items: InterviewPrepItem[]) => void;
+  setInterviewPrepLoading: (loading: boolean) => void;
+};
 
 const STORAGE_KEY = "joblit-resume-store";
 
@@ -86,6 +98,14 @@ export const useResumeStore = create<ResumeStoreState>()(
           atsResult: null,
           lastSavedAt: null,
         }),
+      interviewPrep: {
+        loading: false,
+        items: [],
+      },
+      setInterviewPrepItems: (items) =>
+        set((s) => ({ interviewPrep: { ...s.interviewPrep, items } })),
+      setInterviewPrepLoading: (loading) =>
+        set((s) => ({ interviewPrep: { ...s.interviewPrep, loading } })),
     }),
     {
       name: STORAGE_KEY,

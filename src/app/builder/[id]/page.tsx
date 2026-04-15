@@ -3,8 +3,9 @@ import { BuilderInit } from "./builder-init";
 
 type Props = { params: { id: string } };
 
-export default function BuilderPage({ params }: Props) {
-  const { id } = params;
+export default async function BuilderPage({ params }: Props) {
+  const awaitedParams = await params;
+  const { id } = awaitedParams;
   return (
     <>
       <BuilderInit resumeId={id} />
